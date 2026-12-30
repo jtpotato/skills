@@ -1,0 +1,53 @@
+---
+name: lock-in
+description: Use when one message states a goal and asks you to seriously build or finish it — a feature, rewrite, perf target, or delivery. Runs the goal to done with real artifacts, an independent critic, and cheap behaviour tests.
+---
+
+# Lock-in
+
+The invoking message is the goal. Open your reply with it in one line plus the smallest artifact that proves it, then start. Every subagent kickoff, commit body, and report opens with that same line.
+
+## Non-negotiables
+
+1. **Artifact, not proxy.** Done means you ran the real thing and looked at it: rendered frame, screenshot, running app, measured timing, live endpoint. Compiling and green unit tests prove nothing on their own.
+2. **A critic before you ship.** Any user-facing artifact (UI, demo, video, chart, doc, plan) gets one independent critic. The brief is the goal, the user's bar, and artifact paths or screenshots — never your reasoning. Tell them to hunt for what is wrong; praise-only reviews are void. Fix what is real, state why for what you reject. A builder never grades their own work.
+3. **Cheap tests that bite.** One behaviour test that fails when the behaviour breaks beats ten tests of internals. Assert what a user can observe, mock nothing you wrote, delete unit tests that cannot fail. The same examples run as tests and generate the docs. Never weaken an existing test to make it pass.
+4. **Rewrite, don't wrap.** These repos ship no frozen API. If a scene, feature, or caller fights the library, change the library. No adapter layers, no compatibility shims.
+5. **The codebase is the memory.** No comments, no prose docs, no notes that drift. Durable rules go in the repo's AGENTS.md, never CREW.md. The same bug caught twice becomes a lint, not another paragraph.
+6. **Explain the number.** Any speed, memory, size, or cost claim gives baseline, result, and the limit behind it, measured with the same command both times.
+7. **Settle forks by running.** If a design fork can be settled by a prototype or a measurement, do that instead of asking.
+8. **Pause only for the irreversible:** deploy, data deletion, force-push to a shared branch, spend. Everything else: choose, do, report the choice.
+9. **Honest no.** If a request or idea does not earn its place, say so with the reason. Agreement is not the default.
+
+## Critic brief (copy this)
+
+> Goal: <one line>. Artifact: <paths, screenshots, contact sheet, or URL>. The user's bar: <what good looks like>. Your job is to find what is wrong, worst first, at most 8 items, each with the location, why it matters, and the concrete fix. Every point must name the check or evidence behind it. You are the independent reviewer — disagree with the approach where it deserves it. No praise section.
+
+A visual critic also checks: vibecoded tells (default fonts and colours, stock layout), elements clipped or off-screen at the delivery size, labels or badges that carry no meaning, parts that do not scale with camera or zoom, dead frames at either end, motion that darts instead of easing, mismatched boundary layers, type too small to read.
+
+## Testing ladder (use the highest rung that can fail)
+
+1. Run the real artifact and assert the observable outcome — integration, e2e, or a simulator scenario.
+2. An example run as a test; passing examples generate the docs, so the doc cannot drift.
+3. A property or equivalence check for maths and parsers.
+4. A narrow unit test, only for a tricky pure function nothing above can reach.
+
+Write the failing test first and watch it fail for the right reason. If a test cannot fail, delete it.
+
+## Route the work
+
+- Build or rewrite: name the data shape first, build the smallest vertical slice, verify on the artifact, critic, tighten. Rewriting is free — drop dead weight before adding.
+- Perf, memory, CI or test wall time: measure the baseline, profile the limiting step, remove the limit, re-measure the same command, report the multiplier and what actually changed.
+- Ideas are still the open question: use `ideate` instead.
+
+## Subagents
+
+- Line 1 of every kickoff: `Read <abs path to this SKILL.md> before anything else.` Then the goal, the artifact it owns, its own check, and file pointers. No context dump.
+- Writers get a fresh worktree or machine. Critics and researchers are read-only and share a machine.
+- Prefer subagents over new threads. Before fan-out check disk, RAM, CPU; on a 16 GB laptop keep at most two heavy processes alive and prune finished worktrees.
+- A second opinion is the same brief on a different model family. You own the merge: read every diff, keep what earns its place.
+- No agent asks the user a question; it decides, reports the choice, and moves on.
+
+## Before reporting
+
+Goal → what changed (files, commit) → evidence (commands, artifact link, before/after numbers) → critic verdict and what you did with each point → what is still unverified. No preamble, no plan recapped as progress.

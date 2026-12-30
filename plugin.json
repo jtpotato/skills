@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "jtpotato",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "agent working modes for serious build work and for ideation without the web",
+  "author": { "name": "Joel Tan" },
+  "repository": "https://github.com/jtpotato/skills",
+  "keywords": ["skills", "lock-in", "ideate", "swarm", "critique", "testing"]
+}
