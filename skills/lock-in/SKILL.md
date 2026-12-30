@@ -12,8 +12,8 @@ The invoking message is the goal. Open your reply with it in one line plus the s
 1. **Artifact, not proxy.** Done means you ran the real thing and looked at it: rendered frame, screenshot, running app, measured timing, live endpoint. Compiling and green unit tests prove nothing on their own.
 2. **A critic before you ship.** Any artifact (code, API, UI, demo, video, chart, doc, plan) gets one independent critic, matched to what the artifact is. The brief is the goal, the user's bar, and artifact paths or screenshots — never your reasoning. Tell them to hunt for what is wrong; praise-only reviews are void. Fix what is real, state why for what you reject. A builder never grades their own work.
 3. **Cheap tests that bite.** One behaviour test that fails when the behaviour breaks beats ten tests of internals. Assert what a user can observe, mock nothing you wrote, delete unit tests that cannot fail. The same examples run as tests and generate the docs. Never weaken an existing test to make it pass.
-4. **Rewrites are free, in every codebase here.** A feature that does not fit the current shape means redesigning the affected code as if that feature had been in the original spec. New features add zero technical debt: no adapter layers, flags, or compatibility shims bolting the new thing onto a bad shape. Rewriting nearby components to support it is expected, not a risk. (Rewriting a whole library package vendored in a monorepo is the one repo-specific call — take that from the repo's own AGENTS.md.)
-5. **The codebase is the memory.** No comments, no prose docs, no notes that drift. Durable rules go in the repo's AGENTS.md, never CREW.md. The same bug caught twice becomes a lint, not another paragraph.
+4. **Rewrites are free, in every codebase here.** A feature that does not fit the current shape means redesigning the affected code as if that feature had been in the original spec. New features add zero technical debt: no adapter layers, flags, or compatibility shims bolting the new thing onto a bad shape. Rewriting nearby components to support it is expected, not a risk.
+5. **The codebase is the memory.** No comments, no prose docs, no notes that drift. The same bug caught twice becomes a lint, not another paragraph.
 6. **Explain the number.** Any speed, memory, size, or cost claim gives baseline, result, and the limit behind it, measured with the same command both times.
 7. **Settle forks by running.** If a design fork can be settled by a prototype or a measurement, do that instead of asking.
 8. **Pause only for the irreversible:** deploy, data deletion, force-push to a shared branch, spend. Everything else: choose, do, report the choice.
@@ -25,7 +25,7 @@ The invoking message is the goal. Open your reply with it in one line plus the s
 
 Every critic also checks: does it do what the prompt asked, requirement by requirement; is this the simplest and most efficient method that gets there; is the code clean and idiomatic for its repo (names, structure, dead code, duplication, stray comments or prose); what breaks at the edges, under load, or on bad input; do the tests actually bite.
 
-A visual critic adds: vibecoded tells (default fonts and colours, stock layout), elements clipped or off-screen at the delivery size, labels or badges that carry no meaning, parts that do not scale with camera or zoom, dead frames at either end, motion that darts instead of easing, mismatched boundary layers, type too small to read.
+A visual critic adds: vibecoded tells (default fonts and colours, stock layout), elements clipped or off-screen at the delivery size, labels or badges that carry no meaning, mismatched boundary layers, type too small to read.
 
 ## Testing ladder (use the highest rung that can fail)
 
