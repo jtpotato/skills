@@ -1,6 +1,6 @@
 # skills
 
-Agent working modes for Capy, packaged as a plugin.
+Agent working modes for Capy (but probably compatible for other harnesses too)
 
 | Skill | When it fires |
 | - | - |
@@ -13,10 +13,10 @@ In Capy: Settings → MCP & plugins → Add your own → GitHub repository, and 
 
 Then invoke with `$lock-in` or `$ideate`, or just describe the work — each skill's description says when it applies.
 
-## Layout
+---
 
-```
-plugin.json
-skills/lock-in/SKILL.md
-skills/ideate/SKILL.md
-```
+# author's note
+
+i've really never understood having many skills. most work you want agents to complete is pretty bespoke, so skills can only provide guiding principles.
+
+[poteto](https://x.com/poteto/status/2137630422595231887) seems to be on this track as well. i wanted to give skill dev a go myself, based on (according to the capy thread i asked) what i demand most of my agents.
