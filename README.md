@@ -1,4 +1,4 @@
-# skills
+# jtpotato/skills
 
 Agent working modes for Capy (but probably compatible for other harnesses too)
 
