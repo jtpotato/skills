@@ -20,3 +20,7 @@ Then invoke with `$lock-in` or `$ideate`, or just describe the work — each ski
 i've really never understood having many skills. most work you want agents to complete is pretty bespoke, so skills can only provide guiding principles.
 
 [poteto](https://x.com/poteto/status/2137630422595231887) seems to be on this track as well. i wanted to give skill dev a go myself, based on (according to the capy thread i asked) what i demand most of my agents.
+
+i believe everyone should have their own set of skills - after all, the projects everyone works on are slightly different, with different requirements. imo it's this personal judgement that separates an engineer from a regular person.
+
+that said, i based my skills off a few people's examples, and i hope that other people might choose to write their own skills with inspiration from these.
