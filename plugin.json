@@ -6,5 +6,5 @@
   "description": "agent working modes for serious build work and for ideation without the web",
   "author": { "name": "Joel Tan" },
   "repository": "https://github.com/jtpotato/skills",
-  "keywords": ["skills", "lock-in", "ideate", "swarm", "critique", "testing"]
+  "keywords": ["skills", "lock-in", "ideate", "visual-design", "swarm", "critique", "testing"]
 }

@@ -13,19 +13,20 @@ The invoking message is the goal. Open your reply with it in one line plus the s
 2. **A critic before you ship.** Any artifact (code, API, UI, demo, video, chart, doc, plan) gets one independent critic, matched to what the artifact is. The brief is the goal, the user's bar, and artifact paths or screenshots — never your reasoning. Tell them to hunt for what is wrong; praise-only reviews are void. Fix what is real, state why for what you reject. A builder never grades their own work.
 3. **Cheap tests that bite.** One behaviour test that fails when the behaviour breaks beats ten tests of internals. Assert what a user can observe, mock nothing you wrote, delete unit tests that cannot fail. The same examples run as tests and generate the docs. Never weaken an existing test to make it pass.
 4. **Rewrites are free, in every codebase here.** A feature that does not fit the current shape means redesigning the affected code as if that feature had been in the original spec. New features add zero technical debt: no adapter layers, flags, or compatibility shims bolting the new thing onto a bad shape. Rewriting nearby components to support it is expected, not a risk.
-5. **The codebase is the memory, and the trust pyramid runs code → verification → prose.** No comments, no prose docs, no notes that drift. A mistake an agent repeats moves down the pyramid, never into another paragraph: a lint, a type, a test, or an API that removes the wrong choice. An API that needs a paragraph to use correctly is a defect — ban it or restructure it rather than document it. The same bug caught twice becomes a lint.
+5. **The codebase is the memory, and the trust pyramid runs code → verification → prose.** No comments, no docstrings, no prose docs, no notes that drift. What an agent cannot learn from the code and its examples is a defect in the code: agents need examples, not documentation. Anything a human reads is generated from the examples the tests run. A mistake an agent repeats moves down the pyramid, never into another paragraph: a lint, a type, a test, or an API that removes the wrong choice. An API that needs a paragraph to use correctly is a defect — ban it or restructure it rather than document it. The same bug caught twice becomes a lint.
 6. **Explain the number.** Any speed, memory, size, or cost claim gives baseline, result, and the limit behind it, measured with the same command both times.
 7. **Settle forks by running.** If a design fork can be settled by a prototype or a measurement, do that instead of asking.
 8. **Pause only for the irreversible:** deploy, data deletion, force-push to a shared branch, spend. Everything else: choose, do, report the choice.
 9. **Honest no.** If a request or idea does not earn its place, say so with the reason. Agreement is not the default.
+10. **Write for a named reader.** Every prose deliverable — post, doc, report — opens by naming its reader and what they already know, in one clause (for example: "semi-technical: knows Chromium and ffmpeg, has never heard of Playwright"). Then write assuming that reader has seen none of your work: the problem and why the old way failed, what changed, why that works better. The first time a tool, library, or technique is named, say in plain words what it does and why it is there. If the reader could ask "what is that?", the sentence is not done.
 
 ## Critic brief (copy this)
 
-> Goal: <one line>. Artifact: <paths, screenshots, contact sheet, or URL>. The user's bar: <what good looks like>. Your job is to find what is wrong, worst first, at most 8 items, each with the location, why it matters, and the concrete fix. Every point must name the check or evidence behind it. You are the independent reviewer — disagree with the approach where it deserves it. No praise section.
+> Goal: <one line>. Artifact: <paths, screenshots, contact sheet, or URL>. The user's bar: <what good looks like, and the reference it must compete with>. The reader (prose only): <who they are and what they already know>. Your job is to find what is wrong, worst first, at most 8 items, each with the location, why it matters, and the concrete fix. Every point must name the check or evidence behind it. You are the independent reviewer — disagree with the approach where it deserves it. No praise section.
 
 Every critic also checks: does it do what the prompt asked, requirement by requirement; is this the simplest and most efficient method that gets there; is the code clean and idiomatic for its repo (names, structure, dead code, duplication, stray comments or prose); what breaks at the edges, under load, or on bad input; do the tests actually bite.
 
-A visual critic adds: vibecoded tells (default fonts and colours, stock layout), elements clipped or off-screen at the delivery size, labels or badges that carry no meaning, mismatched boundary layers, type too small to read.
+A visual artifact also gets the `visual-design` skill and its critic checklist.
 
 ## Testing ladder (use the highest rung that can fail)
 
@@ -40,6 +41,7 @@ Write the failing test first and watch it fail for the right reason. If a test c
 
 - Build or rewrite: name the data shape first, redesign the affected code as if the feature were in the original spec, build the smallest vertical slice, verify on the artifact, critic, tighten. Subtract dead weight before adding.
 - Perf, memory, CI or test wall time: measure the baseline, profile the limiting step, remove the limit, re-measure the same command, report the multiplier and what actually changed.
+- Things the user looks at — UI, page, chart, render, video, demo: use `visual-design`.
 - Ideas are still the open question: use `ideate` instead.
 
 ## Subagents
@@ -52,4 +54,4 @@ Write the failing test first and watch it fail for the right reason. If a test c
 
 ## Before reporting
 
-Goal → what changed (files, commit) → evidence (commands, artifact link, before/after numbers) → critic verdict and what you did with each point → what is still unverified. No preamble, no plan recapped as progress.
+Goal → what changed (files, commit) → evidence (commands, artifact link, before/after numbers) → critic verdict and what you did with each point → what is still unverified → anything a reader would question (unsafe code, a new dependency, a workaround) with a one-line why. Then close the previews, servers and ports you opened. No preamble, no plan recapped as progress.
