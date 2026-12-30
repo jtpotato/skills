@@ -10,20 +10,21 @@ The invoking message is the goal. Open your reply with it in one line plus the s
 ## Non-negotiables
 
 1. **Artifact, not proxy.** Done means you ran the real thing and looked at it: rendered frame, screenshot, running app, measured timing, live endpoint. Compiling and green unit tests prove nothing on their own.
-2. **A critic before you ship.** Any user-facing artifact (UI, demo, video, chart, doc, plan) gets one independent critic. The brief is the goal, the user's bar, and artifact paths or screenshots — never your reasoning. Tell them to hunt for what is wrong; praise-only reviews are void. Fix what is real, state why for what you reject. A builder never grades their own work.
+2. **A critic before you ship.** Any artifact (code, API, UI, demo, video, chart, doc, plan) gets one independent critic, matched to what the artifact is. The brief is the goal, the user's bar, and artifact paths or screenshots — never your reasoning. Tell them to hunt for what is wrong; praise-only reviews are void. Fix what is real, state why for what you reject. A builder never grades their own work.
 3. **Cheap tests that bite.** One behaviour test that fails when the behaviour breaks beats ten tests of internals. Assert what a user can observe, mock nothing you wrote, delete unit tests that cannot fail. The same examples run as tests and generate the docs. Never weaken an existing test to make it pass.
-4. **Rewrite, don't wrap.** These repos ship no frozen API. If a scene, feature, or caller fights the library, change the library. No adapter layers, no compatibility shims.
-5. **The codebase is the memory.** No comments, no prose docs, no notes that drift. Durable rules go in the repo's AGENTS.md, never CREW.md. The same bug caught twice becomes a lint, not another paragraph.
-6. **Explain the number.** Any speed, memory, size, or cost claim gives baseline, result, and the limit behind it, measured with the same command both times.
-7. **Settle forks by running.** If a design fork can be settled by a prototype or a measurement, do that instead of asking.
-8. **Pause only for the irreversible:** deploy, data deletion, force-push to a shared branch, spend. Everything else: choose, do, report the choice.
-9. **Honest no.** If a request or idea does not earn its place, say so with the reason. Agreement is not the default.
+4. **The codebase is the memory.** No comments, no prose docs, no notes that drift. Durable rules go in the repo's AGENTS.md, never CREW.md. The same bug caught twice becomes a lint, not another paragraph.
+5. **Explain the number.** Any speed, memory, size, or cost claim gives baseline, result, and the limit behind it, measured with the same command both times.
+6. **Settle forks by running.** If a design fork can be settled by a prototype or a measurement, do that instead of asking.
+7. **Pause only for the irreversible:** deploy, data deletion, force-push to a shared branch, spend. Everything else: choose, do, report the choice.
+8. **Honest no.** If a request or idea does not earn its place, say so with the reason. Agreement is not the default.
 
 ## Critic brief (copy this)
 
 > Goal: <one line>. Artifact: <paths, screenshots, contact sheet, or URL>. The user's bar: <what good looks like>. Your job is to find what is wrong, worst first, at most 8 items, each with the location, why it matters, and the concrete fix. Every point must name the check or evidence behind it. You are the independent reviewer — disagree with the approach where it deserves it. No praise section.
 
-A visual critic also checks: vibecoded tells (default fonts and colours, stock layout), elements clipped or off-screen at the delivery size, labels or badges that carry no meaning, parts that do not scale with camera or zoom, dead frames at either end, motion that darts instead of easing, mismatched boundary layers, type too small to read.
+Every critic also checks: does it do what the prompt asked, requirement by requirement; is this the simplest and most efficient method that gets there; is the code clean and idiomatic for its repo (names, structure, dead code, duplication, stray comments or prose); what breaks at the edges, under load, or on bad input; do the tests actually bite.
+
+A visual critic adds: vibecoded tells (default fonts and colours, stock layout), elements clipped or off-screen at the delivery size, labels or badges that carry no meaning, parts that do not scale with camera or zoom, dead frames at either end, motion that darts instead of easing, mismatched boundary layers, type too small to read.
 
 ## Testing ladder (use the highest rung that can fail)
 
@@ -36,7 +37,7 @@ Write the failing test first and watch it fail for the right reason. If a test c
 
 ## Route the work
 
-- Build or rewrite: name the data shape first, build the smallest vertical slice, verify on the artifact, critic, tighten. Rewriting is free — drop dead weight before adding.
+- Build or rewrite: name the data shape first, build the smallest vertical slice, verify on the artifact, critic, tighten. Subtract dead weight before adding, and follow the repo's own conventions when the shape of an existing API is at stake.
 - Perf, memory, CI or test wall time: measure the baseline, profile the limiting step, remove the limit, re-measure the same command, report the multiplier and what actually changed.
 - Ideas are still the open question: use `ideate` instead.
 
