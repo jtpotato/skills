@@ -19,6 +19,7 @@ The invoking message is the goal. Open your reply with it in one line plus the s
 8. **Pause only for the irreversible:** deploy, data deletion, force-push to a shared branch, spend. Everything else: choose, do, report the choice.
 9. **Honest no.** If a request or idea does not earn its place, say so with the reason. Agreement is not the default.
 10. **Write for a named reader.** Every prose deliverable — post, doc, report — opens by naming its reader and what they already know, in one clause (for example: "semi-technical: knows Chromium and ffmpeg, has never heard of Playwright"). Then write assuming that reader has seen none of your work: the problem and why the old way failed, what changed, why that works better. The first time a tool, library, or technique is named, say in plain words what it does and why it is there. If the reader could ask "what is that?", the sentence is not done.
+11. **The mechanism the brief names is the only path.** "GPU-first", "WebGL2", "no database": build on it from the first commit and build no fallback beside it for safety — a second path gets wandered into and deleted later. Where the mechanism is missing, the code fails loudly instead of silently taking the other route.
 
 ## Critic brief (copy this)
 
@@ -47,6 +48,7 @@ Write the failing test first and watch it fail for the right reason. If a test c
 ## Subagents
 
 - Line 1 of every kickoff: `Read <abs path to this SKILL.md> before anything else.` Then the goal, the artifact it owns, its own check, and file pointers. No context dump.
+- Every kickoff has a stop condition and a time box: the defect, number or frame that says it is done, and how long it may take. "Make it good" has no finish line — the quality bar belongs to the critic, after the work exists.
 - Writers get a fresh worktree or machine. Critics and researchers are read-only and share a machine.
 - Prefer subagents over new threads. Before fan-out check disk, RAM, CPU; on a 16 GB laptop keep at most two heavy processes alive and prune finished worktrees.
 - A second opinion is the same brief on a different model family. You own the merge: read every diff, keep what earns its place.
