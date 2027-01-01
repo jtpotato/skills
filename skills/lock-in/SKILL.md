@@ -20,6 +20,7 @@ The invoking message is the goal. Open your reply with it in one line plus the s
 9. **Honest no.** If a request or idea does not earn its place, say so with the reason. Agreement is not the default.
 10. **Write for a named reader.** Every prose deliverable — post, doc, report — opens by naming its reader and what they already know, in one clause (for example: "semi-technical: knows Chromium and ffmpeg, has never heard of Playwright"). Then write assuming that reader has seen none of your work: the problem and why the old way failed, what changed, why that works better. The first time a tool, library, or technique is named, say in plain words what it does and why it is there. If the reader could ask "what is that?", the sentence is not done.
 11. **The mechanism the brief names is the only path.** "GPU-first", "WebGL2", "no database": build on it from the first commit and build no fallback beside it for safety — a second path gets wandered into and deleted later. Where the mechanism is missing, the code fails loudly instead of silently taking the other route.
+12. **One source of truth.** A component, constant, rule or spec that exists in two places — drawn twice, copied into a specimen, restated in prose — is a defect: keep one and delete the copy. Verify against the shipped path the user sees; a specimen or test double that re-implements it proves nothing.
 
 ## Critic brief (copy this)
 
