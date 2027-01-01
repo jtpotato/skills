@@ -44,8 +44,9 @@ description: Use when the artifact is something the user looks at — UI, page, 
 - At full resolution, at the size the user will see it: a full-res still, a contact sheet of every scene and state, a screenshot at the delivery size. Judge the frame, never the code or a thumbnail. A screenshot is the cheapest evidence you have.
 - Show the user what you saw — a full-res still, a contact sheet, or the running preview.
 
-## Visual critic checklist
+## Visual critic checklist (a late pass)
 
+- Taste is the user's call: when two looks both work, show the options and let them pick. A critic reports defects, not preference.
 - Does it compete with the reference — what would the category leader do that this does not?
 - Which of the default tells above can you find?
 - Elements clipped, cramped, or off-screen at the delivery size; nothing important below the fold on the target device.

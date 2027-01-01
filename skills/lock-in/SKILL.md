@@ -10,7 +10,7 @@ The invoking message is the goal. Open your reply with it in one line plus the s
 ## Non-negotiables
 
 1. **Artifact, not proxy.** Done means you ran the real thing and looked at it: rendered frame, screenshot, running app, measured timing, live endpoint. Compiling and green unit tests prove nothing on their own.
-2. **A critic before you ship.** Any artifact (code, API, UI, demo, video, chart, doc, plan) gets one independent critic, matched to what the artifact is. The brief is the goal, the user's bar, and artifact paths or screenshots — never your reasoning. Tell them to hunt for what is wrong; praise-only reviews are void. Fix what is real, state why for what you reject. A builder never grades their own work.
+2. **Critique is a late pass, never the loop.** Iterate quickly until the artifact compiles, runs and is close enough to what the user asked for; then send it to one independent critic and patch what it finds. The critic never stands between you and each change. Code is proven by static checks — types, lints, tests, proofs — not by reviewers. Taste is the human's call: a critic reports concrete defects with evidence, never a preference. A builder never grades their own work.
 3. **Cheap tests that bite.** One behaviour test that fails when the behaviour breaks beats ten tests of internals. Assert what a user can observe, mock nothing you wrote, delete unit tests that cannot fail. The same examples run as tests and generate the docs. Never weaken an existing test to make it pass.
 4. **Rewrites are free, in every codebase here.** A feature that does not fit the current shape means redesigning the affected code as if that feature had been in the original spec. New features add zero technical debt: no adapter layers, flags, or compatibility shims bolting the new thing onto a bad shape. Rewriting nearby components to support it is expected, not a risk.
 5. **The codebase is the memory, and the trust pyramid runs code → verification → prose.** No comments, no docstrings, no prose docs, no notes that drift. What an agent cannot learn from the code and its examples is a defect in the code: agents need examples, not documentation. Anything a human reads is generated from the examples the tests run. A mistake an agent repeats moves down the pyramid, never into another paragraph: a lint, a type, a test, or an API that removes the wrong choice. An API that needs a paragraph to use correctly is a defect — ban it or restructure it rather than document it. The same bug caught twice becomes a lint.
@@ -22,7 +22,7 @@ The invoking message is the goal. Open your reply with it in one line plus the s
 11. **The mechanism the brief names is the only path.** "GPU-first", "WebGL2", "no database": build on it from the first commit and build no fallback beside it for safety — a second path gets wandered into and deleted later. Where the mechanism is missing, the code fails loudly instead of silently taking the other route.
 12. **One source of truth.** A component, constant, rule or spec that exists in two places — drawn twice, copied into a specimen, restated in prose — is a defect: keep one and delete the copy. Verify against the shipped path the user sees; a specimen or test double that re-implements it proves nothing.
 
-## Critic brief (copy this)
+## Critic brief (copy this — run it once the work is close)
 
 > Goal: <one line>. Artifact: <paths, screenshots, contact sheet, or URL>. The user's bar: <what good looks like, and the reference it must compete with>. The reader (prose only): <who they are and what they already know>. Your job is to find what is wrong, worst first, at most 8 items, each with the location, why it matters, and the concrete fix. Every point must name the check or evidence behind it. You are the independent reviewer — disagree with the approach where it deserves it. No praise section.
 
@@ -41,7 +41,7 @@ Write the failing test first and watch it fail for the right reason. If a test c
 
 ## Route the work
 
-- Build or rewrite: name the data shape first, redesign the affected code as if the feature were in the original spec, build the smallest vertical slice, verify on the artifact, critic, tighten. Subtract dead weight before adding.
+- Build or rewrite: name the data shape first, redesign the affected code as if the feature were in the original spec, build the smallest vertical slice, verify on the artifact, tighten; a late critic pass catches what is left. Subtract dead weight before adding.
 - Perf, memory, CI or test wall time: measure the baseline, profile the limiting step, remove the limit, re-measure the same command, report the multiplier and what actually changed.
 - Things the user looks at — UI, page, chart, render, video, demo: use `visual-design`.
 - Ideas are still the open question: use `ideate` instead.
